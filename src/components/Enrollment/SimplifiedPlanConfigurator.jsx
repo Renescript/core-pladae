@@ -160,8 +160,13 @@ const SimplifiedPlanConfigurator = ({
             onClick={handleSingleClick}
           >
             <span className="frequency-number frequency-number--price">${Number(singlePlan.price).toLocaleString('es-CL')}</span>
-            <span className="frequency-label">Quiero clases sueltas</span>
-            <span className="frequency-description">Cada una, eliges tú los días</span>
+            <span className="frequency-label">por clase suelta</span>
+            <span className="frequency-description">
+              Tú eliges los días
+              {singlePlan.saturday_price && Number(singlePlan.saturday_price) !== Number(singlePlan.price)
+                ? `. Sábado $${Number(singlePlan.saturday_price).toLocaleString('es-CL')}`
+                : ''}
+            </span>
           </button>
         )}
       </div>
