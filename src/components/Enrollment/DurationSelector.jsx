@@ -26,7 +26,7 @@ const DurationSelector = ({
   const priceInfoFor = (period) => {
     const p = period.pricing;
     if (p) {
-      return { finalPrice: p.total, totalClasses: p.total_classes, discount: p.discount_percentage || 0 };
+      return { finalPrice: p.total, totalClasses: p.total_classes, discount: p.discount_percentage || 0, regularPrice: p.regular_total || null };
     }
     const months = period.months;
     return {
@@ -66,14 +66,18 @@ const DurationSelector = ({
               <button
                 key={period.id}
                 type="button"
-                className={`duration-card ${isSelected ? 'selected' : ''}`}
+                className={`duration-card ${isSelected ? 'selected' : ''} ${info.regularPrice ? 'duration-card--promo' : ''}`}
                 onClick={() => onDurationChange(period.months)}
               >
+                {info.regularPrice && <span className="promo-ribbon">🎄 Oferta navideña</span>}
                 <span className="duration-months">{period.months} {period.months === 1 ? 'mes' : 'meses'}</span>
                 {info.discount > 0 && (
                   <span className="discount">{info.discount}% OFF</span>
                 )}
                 <span className="total-classes">{info.totalClasses} clases</span>
+                {info.regularPrice && (
+                  <span className="price-old">${info.regularPrice.toLocaleString('es-CL')}</span>
+                )}
                 <span className="price">${(info.finalPrice || 0).toLocaleString('es-CL')}</span>
               </button>
             );

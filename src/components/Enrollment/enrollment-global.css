@@ -3992,3 +3992,28 @@
   color: var(--color-primary, #47a1bf);
   font-weight: 600;
 }
+
+/* Duración con promo vigente (Navidad): bandita arriba y precio normal tachado */
+.duration-card { position: relative; }
+.duration-card--promo { border-color: rgba(229, 51, 111, 0.45); }
+.promo-ribbon {
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: #e5336f;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 6px rgba(229, 51, 111, 0.3);
+}
+.duration-card .price-old {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  text-decoration: line-through;
+  margin-bottom: -0.35rem;
+}
