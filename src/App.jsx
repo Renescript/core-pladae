@@ -14,7 +14,7 @@ import SpecialSessionPage from './pages/SpecialSessionPage';
 import PrivacidadPage from './pages/PrivacidadPage';
 import MiCuentaPage from './pages/MiCuentaPage';
 import RecuperarClasePage from './pages/RecuperarClasePage';
-import { workshops } from './data/workshops';
+import { visibleWorkshops as workshops } from './data/workshops';
 import PromoBanner from './components/Common/PromoBanner';
 import './App.css';
 

@@ -169,6 +169,7 @@ export const workshops = [
   },
   {
     slug: 'arte-infantil',
+    hidden: true, // fuera de la web en ene-feb 2027 (ver hiddenCourses.js); en marzo sacar esto
     name: 'Arte infantil',
     tagline: 'Un espacio para el crecimiento creativo de los más pequeños.',
     description:
@@ -246,7 +247,11 @@ export const legacySlugRedirects = {
   acuarela: 'acuarela-dibujo',
   dibujo: 'acuarela-dibujo',
   escultura: 'ceramica-escultura',
-  'taller-infantil': 'arte-infantil',
+  'taller-infantil': 'arte-infantil-verano',
+  // Mientras Arte infantil regular está oculto, su página lleva al taller de verano.
+  'arte-infantil': 'arte-infantil-verano',
 };
+
+export const visibleWorkshops = workshops.filter((w) => !w.hidden);
 
 export const getWorkshopBySlug = (slug) => workshops.find((w) => w.slug === slug);

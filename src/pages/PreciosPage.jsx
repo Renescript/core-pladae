@@ -4,6 +4,7 @@ import '../components/Landing/landing.css';
 import WorkshopPricing from '../components/Landing/WorkshopPricing';
 import { getWeeklyPlans } from '../services/api';
 import { workshops } from '../data/workshops';
+import { isHiddenCourse } from '../data/hiddenCourses';
 import './SimplePage.css';
 import './PreciosPage.css';
 
@@ -59,6 +60,7 @@ const PreciosPage = () => {
     // Planes por course_title
     const byTitle = new Map();
     plans.forEach((p) => {
+      if (isHiddenCourse(p.course_title)) return;
       const t = p.course_title || '—';
       if (!byTitle.has(t)) byTitle.set(t, []);
       byTitle.get(t).push(p);

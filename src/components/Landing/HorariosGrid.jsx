@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getCoursesSchedulesGrid } from '../../services/api';
+import { isHiddenCourse } from '../../data/hiddenCourses';
 import './HorariosGrid.css';
 
 const WEEK_DAYS = [
@@ -103,7 +104,7 @@ const HorariosGrid = ({ onVerTarifas, onInscribirse, showActions = true }) => {
     const load = async () => {
       try {
         const data = await getCoursesSchedulesGrid();
-        setCourses(data);
+        setCourses(data.filter((c) => c.active !== false && !isHiddenCourse(c.name)));
       } catch (err) {
         console.error('Error al cargar horarios:', err);
       } finally {

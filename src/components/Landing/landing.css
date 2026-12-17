@@ -1325,3 +1325,17 @@
   inset: 0;
   background: linear-gradient(to right, var(--color-charcoal), transparent);
 }
+
+/* Etiqueta sobre la foto (p. ej. "Peques · 4 a 6 años") */
+.course-tag {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: #e5336f;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}

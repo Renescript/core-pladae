@@ -5,6 +5,7 @@ import HorariosGrid from '../Landing/HorariosGrid';
 import InfoDrawer from './InfoDrawer';
 import '../Landing/landing.css';
 import './TechniqueSelector.css';
+import { isHiddenCourse } from '../../data/hiddenCourses';
 
 const TechniqueSelector = ({ selectedTechnique, onSelectTechnique, onContinue }) => {
   const [techniques, setTechniques] = useState([]);
@@ -18,7 +19,7 @@ const TechniqueSelector = ({ selectedTechnique, onSelectTechnique, onContinue })
         const coursesData = await getCoursesSchedulesGrid();
         // Cursos inactivos (p. ej. el Arte infantil regular mientras corre el de verano):
         // no se muestran. Si la persona ya lo tenía elegido (borrador), se mantiene visible.
-        setTechniques(coursesData.filter(c => c.active !== false || c.id === selectedTechnique?.id));
+        setTechniques(coursesData.filter(c => (c.active !== false && !isHiddenCourse(c.title)) || c.id === selectedTechnique?.id));
       } catch (error) {
         console.error('Error al cargar técnicas:', error);
       } finally {
