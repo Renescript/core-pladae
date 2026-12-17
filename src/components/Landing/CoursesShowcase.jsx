@@ -12,15 +12,15 @@ const CoursesShowcase = () => {
   const courseInfo = (courseTitle) => {
     const t = courseTitle.toLowerCase();
     if (t.includes('verano') && t.includes('peques')) {
-      return { image: '/cursos/verano-peques-2.jpg', slug: 'arte-infantil-verano', name: 'Arte infantil de verano', tag: 'Peques · 4 a 6 años', text: 'Pintura, grabado y escultura en enero y febrero. Todos los niveles.' };
+      return { image: '/cursos/verano-peques-3.jpg', slug: 'arte-infantil-verano', name: 'Arte infantil de verano', tag: 'Peques · 4 a 6 años', text: 'Pintura, grabado y escultura en enero y febrero. Todos los niveles.' };
     }
     if (t.includes('verano') && t.includes('kids')) {
-      return { image: '/cursos/verano-kids.jpg', slug: 'arte-infantil-verano', name: 'Arte infantil de verano', tag: 'Kids · 7 a 12 años', text: 'Pintura, grabado y escultura en enero y febrero. Todos los niveles.' };
+      return { image: '/cursos/verano-kids-2.jpg', slug: 'arte-infantil-verano', name: 'Arte infantil de verano', tag: 'Kids · 7 a 12 años', text: 'Pintura, grabado y escultura en enero y febrero. Todos los niveles.' };
     }
     if (t.includes('óleo') || t.includes('oleo') || t.includes('acrílico')) return { image: '/oleo.jpg', slug: 'oleo-y-acrilico' };
     if (t.includes('acuarela') || t.includes('dibujo') || t.includes('ilustración')) return { image: '/acuarela.jpg', slug: 'acuarela-dibujo' };
     if (t.includes('escultura') || t.includes('cerámica') || t.includes('ceramica')) return { image: '/escultura.jpg', slug: 'ceramica-escultura' };
-    if (t.includes('infantil')) return { image: '/cursos/arte-infantil.jpg', slug: 'arte-infantil' };
+    if (t.includes('infantil')) return { image: '/cursos/arte-infantil-2.jpg', slug: 'arte-infantil' };
     if (t.includes('cómic') || t.includes('comic')) return { image: '/comic.jpg', slug: 'comic' };
     if (t.includes('fotograf')) return { image: '/cursos/fotografia.jpg', name: 'Fotografía y video', text: 'Laboratorio permanente de fotografía, video y edición. Con tu celular o cualquier cámara.' };
     return { image: '/gus4.jpeg' };
