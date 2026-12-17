@@ -191,8 +191,8 @@ export const workshops = [
     video: { mp4: '/videos/arte-infantil.mp4' },
     fallbackImage: '/taller-infantil.jpg',
     professor: {
-      name: 'Elena Muñoz',
-      bio: 'Estudiante de Diseño Gráfico y tallerista de técnicas artísticas para niños en diversas instituciones y centros culturales.',
+      name: 'Catalina Larrere',
+      bio: 'Profesora de Artes Visuales y diseñadora gráfica. Diplomada en Arte Terapia. Tallerista y artista textil desde 2017. Actualmente cursa un Diplomado en Autismo e Inclusión. @catalarrere',
       photo: null,
     },
     schedule: [
