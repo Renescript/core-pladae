@@ -3985,3 +3985,10 @@
   color: var(--text-medium, #4a5568);
 }
 .single-picker .timeslots-section h3::first-letter { text-transform: uppercase; }
+
+.calendar-first-class-note {
+  margin: -0.25rem 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-primary, #47a1bf);
+  font-weight: 600;
+}

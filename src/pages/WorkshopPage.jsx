@@ -68,17 +68,34 @@ const normalizeName = (s) =>
 // Horarios del taller leídos del admin (/api/v1/courses), igual que /horario e /inscripcion.
 // Los horarios cerrados en el admin no vienen en la API, así que desaparecen solos de la página.
 // Devuelve null si el curso no se encuentra (se usan los horarios fijos de workshops.js).
-const scheduleFromCourse = (course) =>
-  (course.sections || [])
-    .flatMap((section) =>
-      (section.schedule || []).map((item) => ({
-        day: section.weekday,
-        start: item.start_time,
-        time: `${item.start_time} – ${item.end_time}`,
-      })),
-    )
+const scheduleFromCourse = (course, group = null) =>
+  (course.sections || []).flatMap((section) =>
+    (section.schedule || []).map((item) => ({
+      day: section.weekday,
+      start: item.start_time,
+      time: `${item.start_time} – ${item.end_time}`,
+      group,
+    })),
+  );
+
+const sortSchedule = (items) =>
+  items
+    .slice()
     .sort((a, b) => WEEKDAY_ORDER.indexOf(a.day) - WEEKDAY_ORDER.indexOf(b.day) || a.start.localeCompare(b.start))
-    .map(({ day, time }) => ({ day, time }));
+    .map(({ day, time, group }) => ({ day, time, group }));
+
+// Taller con varios cursos (p. ej. verano Peques/Kids): un mismo horario en ambos
+// grupos (el sábado "todos juntos") se muestra una vez, como "Todos".
+const mergeGroups = (items) => {
+  const byKey = new Map();
+  items.forEach((item) => {
+    const key = `${item.day}|${item.time}`;
+    const prev = byKey.get(key);
+    if (prev && prev.group !== item.group) prev.group = 'Todos';
+    else if (!prev) byKey.set(key, { ...item });
+  });
+  return [...byKey.values()];
+};
 
 const WorkshopPage = () => {
   const { slug } = useParams();
@@ -93,15 +110,30 @@ const WorkshopPage = () => {
 
   // 'loading' mientras se consulta el admin; null si falla o no se encuentra el curso
   const [liveSchedule, setLiveSchedule] = useState('loading');
+  // ids de los cursos del admin (para los botones "Inscribir Peques/Kids")
+  const [courseIds, setCourseIds] = useState({});
   const workshopName = workshop?.name;
+  const groupCourses = workshop?.courses;
   useEffect(() => {
     if (!workshopName) return undefined;
     let cancelled = false;
     setLiveSchedule('loading');
     getCourses()
       .then((courses) => {
-        const course = courses.find((c) => normalizeName(c.title) === normalizeName(workshopName));
-        if (!cancelled) setLiveSchedule(course ? scheduleFromCourse(course) : null);
+        const findCourse = (name) => courses.find((c) => normalizeName(c.title) === normalizeName(name));
+        if (cancelled) return;
+        if (groupCourses) {
+          const found = groupCourses.map((g) => ({ g, course: findCourse(g.name) })).filter((x) => x.course);
+          setCourseIds(Object.fromEntries(found.map(({ g, course }) => [g.label, course.id])));
+          setLiveSchedule(
+            found.length
+              ? sortSchedule(mergeGroups(found.flatMap(({ g, course }) => scheduleFromCourse(course, g.label))))
+              : null,
+          );
+          return;
+        }
+        const course = findCourse(workshopName);
+        setLiveSchedule(course ? sortSchedule(scheduleFromCourse(course)) : null);
       })
       .catch(() => {
         if (!cancelled) setLiveSchedule(null);
@@ -109,7 +141,7 @@ const WorkshopPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [workshopName]);
+  }, [workshopName, groupCourses]);
 
   if (redirectSlug) return <Navigate to={`/talleres/${redirectSlug}`} replace />;
   if (!workshop) return <Navigate to="/" replace />;
@@ -121,7 +153,7 @@ const WorkshopPage = () => {
     <main className="workshop-page">
       <section className="workshop-hero">
         <div className="workshop-hero-text">
-          <span className="workshop-kicker">Talleres</span>
+          <span className="workshop-kicker">{workshop.season ? `Talleres · ${workshop.season}` : 'Talleres'}</span>
 
           <h1 className="workshop-title">{workshop.name}</h1>
 
@@ -149,9 +181,21 @@ const WorkshopPage = () => {
           </ul>
 
           <div className="workshop-cta-row">
-            <button className="workshop-cta" onClick={() => navigate('/inscripcion')}>
-              Inscribirme
-            </button>
+            {groupCourses ? (
+              groupCourses.map((g) => (
+                <button
+                  key={g.label}
+                  className="workshop-cta"
+                  onClick={() => navigate(courseIds[g.label] ? `/inscripcion?curso=${courseIds[g.label]}` : '/inscripcion')}
+                >
+                  Inscribir {g.label} <span className="workshop-cta-sub">{g.ages}</span>
+                </button>
+              ))
+            ) : (
+              <button className="workshop-cta" onClick={() => navigate('/inscripcion')}>
+                Inscribirme
+              </button>
+            )}
           </div>
 
           <div className="workshop-info-bar">
@@ -245,7 +289,10 @@ const WorkshopPage = () => {
                   {active ? (
                     <ul className="weekcal-times">
                       {dayTimes.map((s, i) => (
-                        <li key={i}>{s.time}</li>
+                        <li key={i}>
+                          {s.group && <span className={`weekcal-group weekcal-group--${normalizeName(s.group)}`}>{s.group}</span>}
+                          {s.time}
+                        </li>
                       ))}
                     </ul>
                   ) : (
@@ -257,9 +304,31 @@ const WorkshopPage = () => {
           </div>
         </div>
 
+        {groupCourses && (
+          <div className="workshop-meta-card">
+            <h3 className="workshop-meta-title">Grupos</h3>
+            <ul className="workshop-groups">
+              {groupCourses.map((g) => (
+                <li key={g.label}><strong>{g.label}:</strong> niñas y niños de {g.ages}</li>
+              ))}
+              <li><strong>Sábado:</strong> todos juntos, de 4 a 12 años</li>
+            </ul>
+          </div>
+        )}
+
+        {workshop.showLearnings && workshop.learnings?.length > 0 && (
+          <div className="workshop-meta-card">
+            <h3 className="workshop-meta-title">Qué haremos</h3>
+            <ul className="workshop-groups">
+              {workshop.learnings.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
-      <WorkshopPricing courseTitle={workshop.name} workshopSchedule={scheduleLoading ? workshop.schedule : schedule} />
+      <WorkshopPricing courseTitle={groupCourses ? groupCourses[0].name : workshop.name} workshopSchedule={scheduleLoading ? workshop.schedule : schedule} />
     </main>
   );
 };

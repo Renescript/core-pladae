@@ -501,3 +501,40 @@
     font-size: 0.55rem;
   }
 }
+
+/* Taller con grupos por edad (verano: Peques / Kids) */
+.workshop-cta-sub {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0.85;
+  margin-top: 0.15rem;
+}
+
+.weekcal-group {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.weekcal-group--peques { color: #b0407a; }
+.weekcal-group--kids { color: #6b46c1; }
+.weekcal-group--todos { color: #c2410c; }
+
+.workshop-groups {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  color: var(--color-charcoal);
+  line-height: 1.45;
+}

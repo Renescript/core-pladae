@@ -119,6 +119,55 @@ export const workshops = [
     category: 'Escultura',
   },
   {
+    // Taller de verano (enero y febrero 2027). En el admin son DOS cursos, uno por grupo
+    // de edad; la página muestra los horarios de ambos con su etiqueta y un botón para
+    // inscribir en cada uno. Si se renombran en el admin, actualizar `courses[].name`.
+    slug: 'arte-infantil-verano',
+    name: 'Arte infantil de verano',
+    season: 'Enero y febrero',
+    showLearnings: true,
+    courses: [
+      { name: 'Arte infantil de verano · Peques (4 a 6 años)', label: 'Peques', ages: '4 a 6 años' },
+      { name: 'Arte infantil de verano · Kids (7 a 12 años)', label: 'Kids', ages: '7 a 12 años' },
+    ],
+    tagline: 'Vacaciones con pintura, grabado y escultura para niñas y niños de 4 a 12 años.',
+    description:
+      'Un taller de verano para niñas y niños de todos los niveles: desde quienes recién se acercan al arte hasta quienes ya crean seguido. No se necesita experiencia previa. Trabajamos en dos grupos por edad, Peques (4 a 6 años) y Kids (7 a 12 años), y el sábado todos juntos. Mientras tanto, papás y apoderados pueden esperar en la academia, con cafetería de libre acceso.',
+    learnings: [
+      'Exploración de materiales: manchas creativas, juegos con papeles y lápices',
+      'Técnicas pictóricas: pintura acrílica y teoría del color',
+      'Grabado y stencil: impresión con plantillas',
+      'Escultura con papel y cartón',
+    ],
+    highlights: [
+      { title: 'Por edad', text: 'Peques de 4 a 6 años y Kids de 7 a 12. El sábado, todos juntos.' },
+      { title: 'Sin experiencia previa', text: 'Para quienes recién empiezan y para quienes ya crean seguido.' },
+      { title: 'Recuperas tus clases', text: 'Hasta 1 recuperación cada 4 clases, dentro de tu plan.' },
+    ],
+    duration: '1 hora y media por sesión',
+    modality: 'Presencial',
+    materials: 'Incluidos',
+    video: { mp4: '/videos/arte-infantil-verano.mp4' },
+    fallbackImage: '/arte-infantil-verano.jpg',
+    professor: {
+      name: 'Catalina Larrere',
+      bio: 'Profesora de Artes Visuales y diseñadora gráfica. Diplomada en Arte Terapia. Tallerista y artista textil desde 2017. Actualmente cursa un Diplomado en Autismo e Inclusión. @catalarrere',
+      photo: null,
+    },
+    schedule: [
+      { day: 'Lunes', time: '10:30 – 12:00', group: 'Peques' },
+      { day: 'Lunes', time: '12:30 – 14:00', group: 'Kids' },
+      { day: 'Martes', time: '10:30 – 12:00', group: 'Peques' },
+      { day: 'Martes', time: '15:30 – 17:00', group: 'Kids' },
+      { day: 'Miércoles', time: '10:30 – 12:00', group: 'Peques' },
+      { day: 'Miércoles', time: '15:30 – 17:00', group: 'Kids' },
+      { day: 'Jueves', time: '10:30 – 12:00', group: 'Peques' },
+      { day: 'Jueves', time: '12:30 – 14:00', group: 'Kids' },
+      { day: 'Sábado', time: '15:30 – 17:00', group: 'Todos' },
+    ],
+    category: 'Infantil',
+  },
+  {
     slug: 'arte-infantil',
     name: 'Arte infantil',
     tagline: 'Un espacio para el crecimiento creativo de los más pequeños.',

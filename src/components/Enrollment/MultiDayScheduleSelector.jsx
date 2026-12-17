@@ -28,6 +28,7 @@ const MultiDayScheduleSelector = ({
   const [currentDayIndex, setCurrentDayIndex] = useState(0);
   const [loading, setLoading] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [firstClassNote, setFirstClassNote] = useState(null);
   const [tempSelectedDate, setTempSelectedDate] = useState(null);
   const [tempSelectedTimeSlot, setTempSelectedTimeSlot] = useState(null);
   const [availableTimeSlots, setAvailableTimeSlots] = useState([]);
@@ -60,6 +61,17 @@ const MultiDayScheduleSelector = ({
 
         const datesList = Array.from(uniqueDates).map(date => ({ date }));
         setAllAvailableDates(datesList);
+        // Taller que parte más adelante (p. ej. verano en enero): abrir el calendario en
+        // el mes de la primera fecha con clases, en vez de un mes sin días disponibles.
+        const firstDate = Array.from(uniqueDates).map(d => String(d).slice(0, 10)).sort()[0];
+        if (firstDate && !selectedSchedules.some(sc => sc?.date)) {
+          const first = new Date(firstDate + 'T00:00:00');
+          const now = new Date();
+          if (first.getFullYear() * 12 + first.getMonth() > now.getFullYear() * 12 + now.getMonth()) {
+            setCurrentMonth(new Date(first.getFullYear(), first.getMonth(), 1));
+            setFirstClassNote(first.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }));
+          }
+        }
         setAvailabilityMap(availBySection);
         onAvailableDatesChange && onAvailableDatesChange(datesList);
       } catch (err) {
@@ -330,6 +342,9 @@ const MultiDayScheduleSelector = ({
             ? `Selecciona la fecha de tu ${currentDayIndex === 0 ? 'primer' : currentDayIndex === 1 ? 'segundo' : currentDayIndex === 2 ? 'tercer' : `${currentDayIndex + 1}º`} horario semanal`
             : '¿Qué día es tu primera clase?'
           }</h3>
+          {firstClassNote && (
+            <p className="calendar-first-class-note">Este taller parte el {firstClassNote}.</p>
+          )}
           {frequency > 1 && (
             <ul className="calendar-summary">
               {Array.from({ length: frequency }).map((_, idx) => {
