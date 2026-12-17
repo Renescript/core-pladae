@@ -328,7 +328,7 @@ const WorkshopPage = () => {
         )}
       </section>
 
-      <WorkshopPricing courseTitle={groupCourses ? groupCourses[0].name : workshop.name} workshopSchedule={scheduleLoading ? workshop.schedule : schedule} />
+      <WorkshopPricing showDiscounts={!groupCourses} courseTitle={groupCourses ? groupCourses[0].name : workshop.name} workshopSchedule={scheduleLoading ? workshop.schedule : schedule} />
     </main>
   );
 };

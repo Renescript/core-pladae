@@ -43,7 +43,7 @@ const DAY_TO_KEY = {
   sunday: 'sunday',
 };
 
-const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHeader = true, showActions = true }) => {
+const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHeader = true, showActions = true, showDiscounts = true }) => {
   const navigate = useNavigate();
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -211,7 +211,7 @@ const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHead
                 </div>
                 <div className="pricing-cell">
                   <span className="pricing-price">{formatCLP(plan.price)}</span>
-                  {weekdayDiscount > 0 && (
+                  {showDiscounts && weekdayDiscount > 0 && (
                     <span className="pricing-discount">-{weekdayDiscount}%</span>
                   )}
                 </div>
@@ -220,7 +220,7 @@ const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHead
                     {plan.saturday_price != null ? (
                       <>
                         <span className="pricing-price">{formatCLP(plan.saturday_price)}</span>
-                        {saturdayDiscount > 0 && (
+                        {showDiscounts && saturdayDiscount > 0 && (
                           <span className="pricing-discount">-{saturdayDiscount}%</span>
                         )}
                       </>
@@ -234,7 +234,7 @@ const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHead
                     {mixtoApplies ? (
                       <>
                         <span className="pricing-price">{formatCLP(plan.saturday_price)}</span>
-                        {saturdayDiscount > 0 && (
+                        {showDiscounts && saturdayDiscount > 0 && (
                           <span className="pricing-discount">-{saturdayDiscount}%</span>
                         )}
                       </>
