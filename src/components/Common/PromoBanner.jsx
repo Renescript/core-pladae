@@ -11,8 +11,8 @@ const PROMO = {
   title: 'Promo de Navidad',
   text: '4 clases desde $35.000',
   note: 'Compra hasta el 31 de diciembre',
-  cta: 'Ver valores',
-  to: '/valores',
+  cta: 'Inscríbete',
+  to: '/inscripcion',
 };
 
 const HIDDEN_PATHS = ['/enrollment', '/copy-enrollment', '/inscripcion', '/calendar-test', '/payment/success', '/payment/failure'];
