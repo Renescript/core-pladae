@@ -278,3 +278,12 @@
   background-color: #3b8da8;
   transform: translateY(-1px);
 }
+
+/* Precio normal tachado cuando hay promo vigente */
+.pricing-old {
+  display: block;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  text-decoration: line-through;
+  margin-bottom: 0.1rem;
+}

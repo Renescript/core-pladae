@@ -15,6 +15,7 @@ import PrivacidadPage from './pages/PrivacidadPage';
 import MiCuentaPage from './pages/MiCuentaPage';
 import RecuperarClasePage from './pages/RecuperarClasePage';
 import { workshops } from './data/workshops';
+import PromoBanner from './components/Common/PromoBanner';
 import './App.css';
 
 function AppHeader() {
@@ -174,6 +175,7 @@ function App() {
   return (
     <BrowserRouter>
       <div className="app">
+        <PromoBanner />
         <AppHeader />
         <Routes>
           <Route path="/" element={<LandingPage />} />

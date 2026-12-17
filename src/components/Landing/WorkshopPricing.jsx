@@ -104,6 +104,11 @@ const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHead
     };
   }, [plans, courseTitle, workshopSchedule]);
 
+  // Promo vigente (el back manda el precio normal para tacharlo): no se muestran los
+  // porcentajes relativos, que saldrían contra el precio promo.
+  const promoActive = monthlyPlans.some((p) => p.regular_price || p.regular_saturday_price);
+  const oldPrice = (value) => (value ? <span className="pricing-old">{formatCLP(value)}</span> : null);
+
   const colsCount = 1 + 1 + (hasSaturday ? 1 : 0) + (hasMixto ? 1 : 0);
   const rowClass = `pricing-row pricing-row--cols-${colsCount}`;
 
@@ -210,8 +215,9 @@ const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHead
                   </span>
                 </div>
                 <div className="pricing-cell">
+                  {oldPrice(plan.regular_price)}
                   <span className="pricing-price">{formatCLP(plan.price)}</span>
-                  {showDiscounts && weekdayDiscount > 0 && (
+                  {showDiscounts && !promoActive && weekdayDiscount > 0 && (
                     <span className="pricing-discount">-{weekdayDiscount}%</span>
                   )}
                 </div>
@@ -219,8 +225,9 @@ const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHead
                   <div className="pricing-cell">
                     {plan.saturday_price != null ? (
                       <>
+                        {oldPrice(plan.regular_saturday_price)}
                         <span className="pricing-price">{formatCLP(plan.saturday_price)}</span>
-                        {showDiscounts && saturdayDiscount > 0 && (
+                        {showDiscounts && !promoActive && saturdayDiscount > 0 && (
                           <span className="pricing-discount">-{saturdayDiscount}%</span>
                         )}
                       </>
@@ -233,8 +240,9 @@ const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHead
                   <div className="pricing-cell">
                     {mixtoApplies ? (
                       <>
+                        {oldPrice(plan.regular_saturday_price)}
                         <span className="pricing-price">{formatCLP(plan.saturday_price)}</span>
-                        {showDiscounts && saturdayDiscount > 0 && (
+                        {showDiscounts && !promoActive && saturdayDiscount > 0 && (
                           <span className="pricing-discount">-{saturdayDiscount}%</span>
                         )}
                       </>
