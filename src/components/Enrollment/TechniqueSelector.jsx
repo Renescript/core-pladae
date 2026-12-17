@@ -16,7 +16,9 @@ const TechniqueSelector = ({ selectedTechnique, onSelectTechnique, onContinue })
       try {
         setLoading(true);
         const coursesData = await getCoursesSchedulesGrid();
-        setTechniques(coursesData);
+        // Cursos inactivos (p. ej. el Arte infantil regular mientras corre el de verano):
+        // no se muestran. Si la persona ya lo tenía elegido (borrador), se mantiene visible.
+        setTechniques(coursesData.filter(c => c.active !== false || c.id === selectedTechnique?.id));
       } catch (error) {
         console.error('Error al cargar técnicas:', error);
       } finally {
