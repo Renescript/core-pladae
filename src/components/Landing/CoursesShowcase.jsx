@@ -12,7 +12,7 @@ const CoursesShowcase = () => {
   const courseInfo = (courseTitle) => {
     const t = courseTitle.toLowerCase();
     if (t.includes('verano') && t.includes('peques')) {
-      return { image: '/cursos/verano-peques.jpg', slug: 'arte-infantil-verano', name: 'Arte infantil de verano', tag: 'Peques · 4 a 6 años', text: 'Pintura, grabado y escultura en enero y febrero. Todos los niveles.' };
+      return { image: '/cursos/verano-peques-2.jpg', slug: 'arte-infantil-verano', name: 'Arte infantil de verano', tag: 'Peques · 4 a 6 años', text: 'Pintura, grabado y escultura en enero y febrero. Todos los niveles.' };
     }
     if (t.includes('verano') && t.includes('kids')) {
       return { image: '/cursos/verano-kids.jpg', slug: 'arte-infantil-verano', name: 'Arte infantil de verano', tag: 'Kids · 7 a 12 años', text: 'Pintura, grabado y escultura en enero y febrero. Todos los niveles.' };
