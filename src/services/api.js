@@ -864,6 +864,8 @@ export const getCoursesSchedulesGrid = async () => {
             name: course.title,
             color: courseColor,
             active: course.active !== false, // curso inactivo => inscripción cerrada en el front
+            // Taller por temporada (verano): última fecha con clases, YYYY-MM-DD o null.
+            availableUntil: course.available_until || null,
             category: course.category || 'General',
             price_per_class: course.price_per_class || course.price || 7000,
             schedules: course.sections.flatMap(section => {

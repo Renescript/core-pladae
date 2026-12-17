@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { fitsWeeks } from '../../utils/seasonDates';
 import { formatPhone, normalizePhone } from '../../utils/phone';
 import { createEnrollment, getPaymentPeriods, getPreviewClassDates, getRenewal, getCoursesSchedulesGrid, getWeeklyPlans, getAccount, logoutAccount } from '../../services/api';
 import TechniqueSelector from './TechniqueSelector';
@@ -857,6 +858,7 @@ const ProfessionalEnrollmentForm = ({ onClose, onSuccess, renewalToken = null, i
               selectedSchedules={selectedSchedules}
               onSchedulesChange={handleSchedulesChange}
               onAvailableDatesChange={setAvailableDates}
+              minWeeks={isTrialPlan() ? 1 : 4}
               onContinue={async () => {
                 if (isTrialPlan()) {
                   // Clase de prueba: 1 sola clase, se salta el paso de duración.
@@ -884,7 +886,9 @@ const ProfessionalEnrollmentForm = ({ onClose, onSuccess, renewalToken = null, i
               frequency={frequency}
               monthlyPrice={calculateMonthlyPrice()}
               weeklyPlan={weeklyPlan}
-              paymentPeriods={paymentPeriods}
+              paymentPeriods={paymentPeriods.filter(p =>
+                // Taller por temporada: solo las duraciones cuyas clases caben antes del fin.
+                selectedSchedules.every(s => fitsWeeks(s?.date, p.months * 4, technique?.availableUntil)))}
               onContinue={async () => {
                 // Sólo avanzamos si el back devolvió las fechas completas.
                 const ok = await generateClassDates();

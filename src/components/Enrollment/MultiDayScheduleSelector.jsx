@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { getSectionCalendar } from '../../services/api';
+import { fitsWeeks } from '../../utils/seasonDates';
 
 // "10:00-12:00" → minutos desde medianoche; null si no se entiende.
 const slotRange = (timeSlot) => {
@@ -21,7 +22,10 @@ const MultiDayScheduleSelector = ({
   onSchedulesChange,
   onAvailableDatesChange,
   onContinue,
-  onBack
+  onBack,
+  // Semanas que necesita el plan más corto (1 mes = 4; clase de prueba = 1). En un
+  // taller por temporada no se ofrecen días de inicio desde los que no caben.
+  minWeeks = 1
 }) => {
   const [allAvailableDates, setAllAvailableDates] = useState([]);
   const [availabilityMap, setAvailabilityMap] = useState({}); // { [sectionId]: { [date]: { available, total } } }
@@ -51,6 +55,7 @@ const MultiDayScheduleSelector = ({
         allSectionDates.forEach(section => {
           availBySection[section.sectionId] = {};
           section.dates.forEach(dateObj => {
+            if (!fitsWeeks(dateObj.date, minWeeks, technique.availableUntil)) return;
             uniqueDates.add(dateObj.date);
             availBySection[section.sectionId][dateObj.date] = {
               available: dateObj.available_places,
@@ -82,7 +87,7 @@ const MultiDayScheduleSelector = ({
     };
 
     loadAllDates();
-  }, [technique]);
+  }, [technique, minWeeks]);
 
   useEffect(() => {
     if (selectedSchedules[currentDayIndex]) {
