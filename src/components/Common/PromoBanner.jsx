@@ -5,11 +5,11 @@ import './PromoBanner.css';
 // Franja de promo sobre el menú. Se esconde sola después de `until` (hora de Chile)
 // y en las páginas de inscripción y pago. La ✕ la cierra por esa visita.
 const PROMO = {
-  id: 'navidad-2026',
+  id: 'navidad-2026-v2',
   until: '2026-12-31T23:59:59-03:00',
   emoji: '🎄',
   title: 'Promo de Navidad',
-  text: '4 clases desde $35.000',
+  text: '4 clases desde $30.000',
   note: 'Compra hasta el 31 de diciembre',
   cta: 'Inscríbete',
   to: '/inscripcion',
