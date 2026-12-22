@@ -7,6 +7,7 @@ const DurationSelector = ({
   monthlyPrice,
   weeklyPlan,
   paymentPeriods = [],
+  classesUntil = null,
   onContinue,
   loadingDates = false,
   datesError = null,
@@ -83,6 +84,14 @@ const DurationSelector = ({
             );
           })}
         </div>
+      )}
+
+      {/* Condición de la promo: las clases se usan hasta una fecha. */}
+      {classesUntil && options.some((p) => p.pricing?.regular_total) && (
+        <p style={{ textAlign: 'center', margin: 'var(--space-3) 0 0' }}>
+          Con la promo, tus clases se usan hasta el{' '}
+          {new Date(`${classesUntil}T00:00:00`).toLocaleDateString('es-CL', { day: 'numeric', month: 'long' })}.
+        </p>
       )}
 
       {datesError && (

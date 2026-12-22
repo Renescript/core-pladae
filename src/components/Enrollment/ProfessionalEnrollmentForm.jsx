@@ -889,6 +889,7 @@ const ProfessionalEnrollmentForm = ({ onClose, onSuccess, renewalToken = null, i
               paymentPeriods={paymentPeriods.filter(p =>
                 // Taller por temporada: solo las duraciones cuyas clases caben antes del fin.
                 selectedSchedules.every(s => fitsWeeks(s?.date, p.months * 4, technique?.availableUntil)))}
+              classesUntil={technique?.availableUntil}
               onContinue={async () => {
                 // Sólo avanzamos si el back devolvió las fechas completas.
                 const ok = await generateClassDates();

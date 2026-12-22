@@ -10,7 +10,7 @@ const PROMO = {
   emoji: '🎄',
   title: 'Promo de Navidad',
   text: '4 clases desde $30.000',
-  note: 'Compra hasta el 31 de diciembre',
+  note: 'Compra hasta el 31 de diciembre y usa tus clases hasta el 28 de febrero',
   cta: 'Inscríbete',
   to: '/inscripcion',
 };
