@@ -163,12 +163,16 @@ const WorkshopPricing = ({ courseTitle = null, workshopSchedule = null, showHead
                   <span className="pricing-cell-sub">{renderPlanSub(plan)}</span>
                 </div>
                 <div className="pricing-cell">
+                  {oldPrice(plan.regular_price)}
                   <span className="pricing-price">{formatCLP(plan.price)}</span>
                 </div>
                 {hasSaturday && (
                   <div className="pricing-cell">
                     {plan.saturday_price != null ? (
-                      <span className="pricing-price">{formatCLP(plan.saturday_price)}</span>
+                      <>
+                        {oldPrice(plan.regular_saturday_price)}
+                        <span className="pricing-price">{formatCLP(plan.saturday_price)}</span>
+                      </>
                     ) : (
                       <span className="pricing-na">—</span>
                     )}
