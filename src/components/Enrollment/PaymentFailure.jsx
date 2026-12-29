@@ -5,7 +5,7 @@ const PaymentFailure = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const reason = searchParams.get('reason') || 'No especificado';
+  const reason = searchParams.get('reason') || searchParams.get('error') || 'No especificado';
   const buyOrder = searchParams.get('buy_order');
   const errorCode = searchParams.get('error_code');
   // Si venía de una sesión especial, reintentar vuelve a esa sesión (no al formulario de cursos).
@@ -57,14 +57,17 @@ const PaymentFailure = () => {
           )}
         </div>
 
-        <div className="ps-help">
-          <p className="ps-help-title">¿Qué puedes hacer?</p>
-          <ul className="ps-help-list">
-            <li>Verifica que tu tarjeta tenga fondos suficientes</li>
-            <li>Confirma que los datos de tu tarjeta sean correctos</li>
-            <li>Intenta con otro medio de pago</li>
-          </ul>
-        </div>
+        {/* Compra repetida: el problema no es la tarjeta. */}
+        {!reason.startsWith('Este alumno ya') && (
+          <div className="ps-help">
+            <p className="ps-help-title">¿Qué puedes hacer?</p>
+            <ul className="ps-help-list">
+              <li>Verifica que tu tarjeta tenga fondos suficientes</li>
+              <li>Confirma que los datos de tu tarjeta sean correctos</li>
+              <li>Intenta con otro medio de pago</li>
+            </ul>
+          </div>
+        )}
 
         <div className="ps-actions">
           <button className="ps-btn ps-btn--secondary" onClick={() => navigate('/')}>

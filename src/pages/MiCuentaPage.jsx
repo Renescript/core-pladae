@@ -38,9 +38,10 @@ const ClassRow = ({ item }) => {
   );
 };
 
-const PlanCard = ({ plan }) => (
+const PlanCard = ({ plan, showStudent }) => (
   <section className="acc-card">
     <h2 className="acc-plan-title">{plan.course}</h2>
+    {showStudent && <p className="acc-plan-meta"><strong>{plan.student}</strong></p>}
     <p className="acc-plan-meta">
       {plan.trial ? 'Clase de prueba' : plan.plan}
       {plan.makeups_allowed != null && !plan.trial && <> · recuperaciones {plan.makeups_used} de {plan.makeups_allowed}</>}
@@ -52,13 +53,13 @@ const PlanCard = ({ plan }) => (
   </section>
 );
 
-const HistoryRow = ({ plan }) => {
+const HistoryRow = ({ plan, showStudent }) => {
   const attended = plan.classes.filter((c) => c.status === 'attended').length;
   return (
     <li className="acc-history-row">
       <div>
         <div className="acc-class-date">{plan.course}</div>
-        <div className="acc-class-slot">{plan.trial ? 'Clase de prueba' : plan.plan} · {dayMonth(plan.first_date)} al {dayMonth(plan.last_date)}</div>
+        <div className="acc-class-slot">{showStudent && `${plan.student} · `}{plan.trial ? 'Clase de prueba' : plan.plan} · {dayMonth(plan.first_date)} al {dayMonth(plan.last_date)}</div>
       </div>
       <span className="acc-tag">{attended} de {plan.classes.length} clases</span>
     </li>
@@ -190,6 +191,8 @@ const MiCuentaPage = () => {
   } else {
     const user = account.user;
     const { next, recoverable } = summarize(classes.current);
+    // Hermanos con el mismo correo: se indica de quién es cada plan.
+    const showStudent = new Set([...classes.current, ...classes.history].map((p) => p.student)).size > 1;
     content = (
       <>
         <header className="acc-profile">
@@ -229,7 +232,7 @@ const MiCuentaPage = () => {
         </nav>
 
         {tab === 'clases' && (
-          classes.current.length ? classes.current.map((p) => <PlanCard key={p.enrollment_id} plan={p} />) : <EmptyClasses />
+          classes.current.length ? classes.current.map((p) => <PlanCard key={p.enrollment_id} plan={p} showStudent={showStudent} />) : <EmptyClasses />
         )}
         {tab === 'clases' && classes.current.length > 0 && (
           <p className="acc-note">Si faltaste, el botón Recuperar aparece cuando el profe marca la asistencia.</p>
@@ -240,7 +243,7 @@ const MiCuentaPage = () => {
             <h2 className="acc-plan-title">Historial</h2>
             {classes.history.length + classes.current.length === 0 ? <p className="acc-muted">Todavía no tienes planes. Cuando te inscribas, acá quedará el registro de cada uno.</p> : (
               <ul className="acc-classes">
-                {[...classes.current, ...classes.history].map((p) => <HistoryRow key={p.enrollment_id} plan={p} />)}
+                {[...classes.current, ...classes.history].map((p) => <HistoryRow key={p.enrollment_id} plan={p} showStudent={showStudent} />)}
               </ul>
             )}
           </section>
