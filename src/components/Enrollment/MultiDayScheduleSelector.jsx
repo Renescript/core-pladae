@@ -59,7 +59,8 @@ const MultiDayScheduleSelector = ({
             uniqueDates.add(dateObj.date);
             availBySection[section.sectionId][dateObj.date] = {
               available: dateObj.available_places,
-              total: dateObj.total_places
+              total: dateObj.total_places,
+              closedReason: dateObj.closed_reason
             };
           });
         });
@@ -120,6 +121,7 @@ const MultiDayScheduleSelector = ({
         teacher: schedule.teacher,
         places: perDate ? perDate.total : schedule.places,
         available: perDate ? perDate.available : schedule.available,
+        closedReason: perDate?.closedReason,
         section: schedule.section,
         dayOfWeek: dayName
       };
@@ -459,7 +461,7 @@ const MultiDayScheduleSelector = ({
                   >
                     <span className="timeslot-main">{slot.display} - {slot.teacher}</span>
                     <span className={`timeslot-cupos ${!slotFull && slot.available <= 3 ? 'limited' : ''}`}>
-                      {slotTaken ? 'Ya elegido' : slotFull ? 'Sin cupos' : `${slot.available}/${slot.places} cupos`}
+                      {slotTaken ? 'Ya elegido' : slot.closedReason ? `Cerrado: ${slot.closedReason}` : slotFull ? 'Sin cupos' : `${slot.available}/${slot.places} cupos`}
                     </span>
                   </button>
                 );

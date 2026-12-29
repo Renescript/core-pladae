@@ -44,7 +44,8 @@ const EditableClassList = ({
       if (cancelled) return;
       const map = {};
       results.forEach(({ id, dates }) => {
-        map[id] = dates.map(entry => entry.date || entry).filter(Boolean);
+        // Los feriados no se ofrecen para cambiar una clase.
+        map[id] = dates.filter(entry => !entry.closed_reason).map(entry => entry.date || entry).filter(Boolean);
       });
       setDatesBySection(map);
     });

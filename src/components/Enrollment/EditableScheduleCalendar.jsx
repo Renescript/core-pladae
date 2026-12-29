@@ -127,7 +127,7 @@ const EditableScheduleCalendar = ({
         <p className="schedule-skipped-note" style={{ fontSize: '0.9rem', opacity: 0.8 }}>
           Saltamos {skippedDates.length === 1 ? 'la clase del' : 'las clases del'}{' '}
           {skippedDates.map(d => new Date(d + 'T00:00:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'short' })).join(', ')}
-          {' '}porque ya no había cupos, y corrimos {skippedDates.length === 1 ? 'esa clase' : 'esas clases'} a la siguiente fecha disponible.
+          {' '}porque no había cupos o la academia está cerrada, y corrimos {skippedDates.length === 1 ? 'esa clase' : 'esas clases'} a la siguiente fecha disponible.
         </p>
       )}
 

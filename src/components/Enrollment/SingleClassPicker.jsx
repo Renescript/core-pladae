@@ -45,7 +45,7 @@ const SingleClassPicker = ({ technique, weeklyPlan, initialPicks = [], onContinu
       const map = {};
       results.forEach(({ id, dates }) => {
         map[id] = {};
-        dates.forEach(d => { map[id][d.date] = { available: d.available_places, total: d.total_places }; });
+        dates.forEach(d => { map[id][d.date] = { available: d.available_places, total: d.total_places, closedReason: d.closed_reason }; });
       });
       setAvailability(map);
     }).finally(() => { if (!cancelled) setLoading(false); });
@@ -172,7 +172,7 @@ const SingleClassPicker = ({ technique, weeklyPlan, initialPicks = [], onContinu
                     onClick={() => togglePick(activeDate, slot)}
                   >
                     <span className="timeslot-main">{picked ? '✓ ' : '+ '}{slot.timeSlot?.replace('-', ' – ')} · {slot.teacher}</span>
-                    <span className="timeslot-cupos">{full ? 'Sin cupos' : picked ? 'Agregada (toca para quitar)' : `${slot.available}/${slot.total} cupos`}</span>
+                    <span className="timeslot-cupos">{full ? (slot.closedReason ? `Cerrado: ${slot.closedReason}` : 'Sin cupos') : picked ? 'Agregada (toca para quitar)' : `${slot.available}/${slot.total} cupos`}</span>
                   </button>
                 );
               })}
