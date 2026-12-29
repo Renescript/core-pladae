@@ -5,12 +5,9 @@ const Mission = () => {
         <div className="mission-grid">
           <div className="mission-content">
             <p className="mission-label">NUESTRA MISIÓN</p>
-            <h2 className="mission-title">Lo que nos mueve</h2>
+            <h2 className="mission-title">Aprender arte junto a otros</h2>
             <p className="mission-description">
-              Nuestra misión es hacer el arte accesible para todos. En Gustarte ofrecemos un espacio acogedor donde personas de todas las edades y niveles pueden explorar su creatividad con la guía de artistas profesionales.
-            </p>
-            <p className="mission-description">
-              Creemos que el arte conecta personas y fortalece comunidades. Por eso creamos un entorno inclusivo que va más allá de enseñar técnicas: construimos un lugar de encuentro, compañía e inspiración.
+              En Gustarte queremos acercar el arte a más personas. Enseñamos el oficio con calidad y cercanía, en un taller donde también se conversa, se comparte y se crea junto a otros.
             </p>
           </div>
 
