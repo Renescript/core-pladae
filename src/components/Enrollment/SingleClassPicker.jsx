@@ -172,7 +172,7 @@ const SingleClassPicker = ({ technique, weeklyPlan, initialPicks = [], onContinu
                     onClick={() => togglePick(activeDate, slot)}
                   >
                     <span className="timeslot-main">{picked ? '✓ ' : '+ '}{slot.timeSlot?.replace('-', ' – ')} · {slot.teacher}</span>
-                    <span className="timeslot-cupos">{full ? (slot.closedReason ? `Cerrado: ${slot.closedReason}` : 'Sin cupos') : picked ? 'Agregada (toca para quitar)' : `${slot.available}/${slot.total} cupos`}</span>
+                    <span className="timeslot-cupos">{full ? (slot.closedReason ? `Cerrado: ${slot.closedReason}` : 'Sin cupos') : picked ? 'Agregada (toca para quitar)' : `Quedan ${slot.available} de ${slot.total} cupos`}</span>
                   </button>
                 );
               })}

@@ -223,7 +223,7 @@ const CopyWeeklyScheduleSelector = ({ selectedSchedules, onSelectSchedules }) =>
                   <span className="schedule-time">{schedule.timeSlot}</span>
                   <span className="schedule-teacher">{schedule.teacher}</span>
                   <span className="schedule-capacity">
-                    {schedule.available}/{schedule.places} cupos
+                    Quedan {schedule.available} de {schedule.places} cupos
                   </span>
                 </div>
                 <button

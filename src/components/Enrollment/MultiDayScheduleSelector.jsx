@@ -461,7 +461,7 @@ const MultiDayScheduleSelector = ({
                   >
                     <span className="timeslot-main">{slot.display} - {slot.teacher}</span>
                     <span className={`timeslot-cupos ${!slotFull && slot.available <= 3 ? 'limited' : ''}`}>
-                      {slotTaken ? 'Ya elegido' : slot.closedReason ? `Cerrado: ${slot.closedReason}` : slotFull ? 'Sin cupos' : `${slot.available}/${slot.places} cupos`}
+                      {slotTaken ? 'Ya elegido' : slot.closedReason ? `Cerrado: ${slot.closedReason}` : slotFull ? 'Sin cupos' : `Quedan ${slot.available} de ${slot.places} cupos`}
                     </span>
                   </button>
                 );

@@ -293,7 +293,7 @@ const WeeklyScheduleSelector = ({ selectedSchedule, onSelectSchedule }) => {
                             </div>
                             <div className="schedule-teacher">{scheduleStartingNow.teacher}</div>
                             <div className="schedule-places">
-                              {scheduleStartingNow.availablePlaces}/{scheduleStartingNow.totalPlaces} cupos
+                              Quedan {scheduleStartingNow.availablePlaces} de {scheduleStartingNow.totalPlaces} cupos
                             </div>
                           </div>
                         );

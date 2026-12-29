@@ -319,7 +319,7 @@ const SimplifiedDateTimeSelector = ({
                   <div className="timeslot-info">
                     <span className="timeslot-text">{slot.display}</span>
                     <span className="timeslot-meta">
-                      Profesor: {slot.teacher} • {slot.available}/{slot.places} cupos
+                      Profesor: {slot.teacher} · Quedan {slot.available} de {slot.places} cupos
                     </span>
                   </div>
                 </div>
