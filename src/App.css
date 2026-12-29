@@ -511,7 +511,35 @@ main {
 .footer-bottom a:hover { color: #fff; }
 
 /* Mi cuenta en el menú y menú de celular */
-.nav-account-link { background: none; border: 0; padding: 0; cursor: pointer; }
+.nav-account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  color: #fff;
+  cursor: pointer;
+}
+.nav-account-link:hover { border-color: #fff; }
+
+/* En el celular queda a la vista, al lado del botón del menú. */
+.nav-mobile-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  color: #fff;
+  font: 500 0.85rem 'Outfit', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (min-width: 768px) { .nav-mobile-account { display: none; } }
 
 .nav-mobile-menu {
   display: flex;

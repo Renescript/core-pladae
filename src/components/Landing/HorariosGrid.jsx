@@ -13,33 +13,65 @@ const WEEK_DAYS = [
   { key: 'saturday', short: 'Sábado' },
 ];
 
-// Colores coherentes con el mockup — mapeo por título del curso.
-const COLOR_BY_TITLE = {
-  'Óleo y Acrílico': '#d97a3c',
-  'Acuarela / Ilustración - Dibujo': '#3fa9a1',
-  'Cerámica - Escultura': '#c25b3f',
-  'Arte infantil': '#7a5cc9',
-  'Cómic': '#2f4f8a',
+// Nombre corto y color de cada taller en el horario.
+const LOOK_BY_TITLE = {
+  'Óleo y Acrílico': { label: 'Óleo y Acrílico', color: '#b85c22' },
+  'Acuarela / Ilustración - Dibujo': { label: 'Acuarela e Ilustración', color: '#25807a' },
+  'Cerámica - Escultura': { label: 'Cerámica', color: '#a8482f' },
+  'Arte infantil de verano · Peques (4 a 6 años)': { label: 'Infantil Peques (4 a 6)', color: '#7a5cc9' },
+  'Arte infantil de verano · Kids (7 a 12 años)': { label: 'Infantil Kids (7 a 12)', color: '#5d43a8' },
+  'Fotografía/video': { label: 'Fotografía y video', color: '#566579' },
+  'Cómic': { label: 'Cómic', color: '#2f4f8a' },
+};
+const lookFor = (title) => LOOK_BY_TITLE[title] || { label: title, color: '#566579' };
+
+// Clases del afiche enero-febrero 2027 que se coordinan por WhatsApp. Dejan de mostrarse al
+// terminar la temporada, o apenas exista ese mismo horario en el admin.
+const BY_WHATSAPP_UNTIL = '2027-02-28';
+const BY_WHATSAPP = [
+  { day: 'thursday', timeSlot: '18:00-20:00', label: 'Óleo y Acrílico', color: '#b85c22' },
+  { day: 'tuesday', timeSlot: '12:30-14:30', label: 'Pintura Realista', color: '#8a3f5d' },
+  { day: 'friday', timeSlot: '18:00-20:00', label: 'Jornada Libre', color: '#6b6a2c' },
+];
+const whatsappUrl = (text) => `https://wa.me/56923718373?text=${encodeURIComponent(text)}`;
+
+// Bloques del día: juntan clases que parten a horas parecidas (10:00 y 10:30) en una fila.
+const BLOCKS = [
+  { key: 'morning', label: 'Mañana', until: 12 },
+  { key: 'noon', label: 'Mediodía', until: 15 },
+  { key: 'afternoon', label: 'Tarde', until: 18 },
+  { key: 'evening', label: 'Noche', until: 24 },
+];
+const startHour = (timeSlot) => parseInt(timeSlot, 10);
+const blockOf = (timeSlot) => BLOCKS.find((b) => startHour(timeSlot) < b.until).key;
+
+const toEntries = (courses) =>
+  courses
+    .flatMap((c) => c.schedules.map((s) => ({ day: s.day, timeSlot: s.timeSlot, ...lookFor(c.name) })))
+    .reduce((list, e) => {
+      // Peques y Kids a la misma hora es una sola clase para 4 a 12 años.
+      const twin = list.find((o) => o.day === e.day && o.timeSlot === e.timeSlot && o.label.startsWith('Infantil') && e.label.startsWith('Infantil'));
+      if (twin) twin.label = 'Infantil (4 a 12)';
+      else list.push(e);
+      return list;
+    }, []);
+
+const ClassCell = ({ entry }) => {
+  const content = (
+    <>
+      <span className="salon-class-name">{entry.label}</span>
+      <span className="salon-class-time">{entry.timeSlot.replace('-', ' a ')}</span>
+      {entry.byWhatsapp && <span className="salon-class-time">Consultar por WhatsApp</span>}
+    </>
+  );
+  const style = { backgroundColor: entry.color };
+  if (!entry.byWhatsapp) return <span className="salon-class" style={style}>{content}</span>;
+  const text = `Hola, quiero información de ${entry.label} (${entry.timeSlot.replace('-', ' a ')}).`;
+  return <a className="salon-class" style={style} href={whatsappUrl(text)} target="_blank" rel="noreferrer">{content}</a>;
 };
 
-const getCourseColor = (title) => COLOR_BY_TITLE[title] || '#4a5568';
-
-// Todas las franjas horarias que aparecen en los cursos, ordenadas.
-const collectTimeSlots = (courses) => {
-  const slots = new Set();
-  courses.forEach((c) => c.schedules.forEach((s) => slots.add(s.timeSlot)));
-  return Array.from(slots).sort((a, b) => {
-    const ah = parseInt(a.split(':')[0], 10);
-    const bh = parseInt(b.split(':')[0], 10);
-    return ah - bh;
-  });
-};
-
-const findClassIn = (course, day, timeSlot) =>
-  course.schedules.find((s) => s.day === day && s.timeSlot === timeSlot);
-
-const SalonGrid = ({ title, subtitle, courses }) => {
-  const timeSlots = useMemo(() => collectTimeSlots(courses), [courses]);
+const SalonGrid = ({ title, subtitle, entries }) => {
+  const blocks = BLOCKS.filter((b) => entries.some((e) => blockOf(e.timeSlot) === b.key));
 
   return (
     <div className="salon-block">
@@ -53,43 +85,40 @@ const SalonGrid = ({ title, subtitle, courses }) => {
           <thead>
             <tr>
               <th className="salon-corner" aria-label="Horario" />
-              {WEEK_DAYS.map((d) => (
-                <th key={d.key} className="salon-day-header">
-                  {d.short}
-                </th>
-              ))}
+              {WEEK_DAYS.map((d) => <th key={d.key} className="salon-day-header">{d.short}</th>)}
             </tr>
           </thead>
           <tbody>
-            {timeSlots.map((slot) => (
-              <tr key={slot}>
-                <th className="salon-time">{slot.replace('-', ' - ')}</th>
-                {WEEK_DAYS.map((d) => {
-                  const matches = courses
-                    .map((c) => ({ course: c, cls: findClassIn(c, d.key, slot) }))
-                    .filter((m) => m.cls);
-                  return (
-                    <td key={d.key} className="salon-cell">
-                      {matches.length === 0 ? (
-                        <span className="salon-empty">—</span>
-                      ) : (
-                        matches.map(({ course }) => (
-                          <span
-                            key={course.id}
-                            className="salon-class"
-                            style={{ backgroundColor: getCourseColor(course.name) }}
-                          >
-                            {course.name.toUpperCase()}
-                          </span>
-                        ))
-                      )}
-                    </td>
-                  );
-                })}
+            {blocks.map((block) => (
+              <tr key={block.key}>
+                <th className="salon-time">{block.label}</th>
+                {WEEK_DAYS.map((d) => (
+                  <td key={d.key} className="salon-cell">
+                    <div className="salon-cell-stack">
+                      {entries
+                        .filter((e) => e.day === d.key && blockOf(e.timeSlot) === block.key)
+                        .sort((a, b) => a.timeSlot.localeCompare(b.timeSlot))
+                        .map((e) => <ClassCell key={`${e.label}-${e.timeSlot}`} entry={e} />)}
+                    </div>
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* En el celular: lista por día, sin desplazarse hacia el lado. */}
+      <div className="salon-days">
+        {WEEK_DAYS.map((d) => {
+          const list = entries.filter((e) => e.day === d.key).sort((a, b) => a.timeSlot.localeCompare(b.timeSlot));
+          return list.length > 0 && (
+            <div key={d.key} className="salon-day">
+              <h4 className="salon-day-title">{d.short}</h4>
+              {list.map((e) => <ClassCell key={`${e.label}-${e.timeSlot}`} entry={e} />)}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -116,10 +145,12 @@ const HorariosGrid = ({ onVerTarifas, onInscribirse, showActions = true }) => {
 
   const { salonA, salonB } = useMemo(() => {
     const isSalonA = (c) => c.name.toLowerCase().includes('óleo');
-    return {
-      salonA: courses.filter(isSalonA),
-      salonB: courses.filter((c) => !isSalonA(c)),
-    };
+    const own = toEntries(courses.filter(isSalonA));
+    const season = new Date().toLocaleDateString('en-CA') <= BY_WHATSAPP_UNTIL;
+    const extra = season
+      ? BY_WHATSAPP.filter((x) => !own.some((e) => e.day === x.day && e.timeSlot === x.timeSlot)).map((x) => ({ ...x, byWhatsapp: true }))
+      : [];
+    return { salonA: [...own, ...extra], salonB: toEntries(courses.filter((c) => !isSalonA(c))) };
   }, [courses]);
 
   const handleVerTarifas = () => {
@@ -137,7 +168,7 @@ const HorariosGrid = ({ onVerTarifas, onInscribirse, showActions = true }) => {
       <div className="horarios-container">
         <header className="horarios-header">
           <h2 className="horarios-title">HORARIOS</h2>
-          <p className="horarios-subtitle">— ACADEMIA DE ARTES GUSTARTE —</p>
+          <p className="horarios-subtitle">ACADEMIA DE ARTES GUSTARTE</p>
         </header>
 
         {loading ? (
@@ -145,10 +176,10 @@ const HorariosGrid = ({ onVerTarifas, onInscribirse, showActions = true }) => {
         ) : (
           <>
             {salonA.length > 0 && (
-              <SalonGrid title="SALÓN A" subtitle="ÓLEO Y ACRÍLICO" courses={salonA} />
+              <SalonGrid title="SALÓN A" subtitle="PINTURA" entries={salonA} />
             )}
             {salonB.length > 0 && (
-              <SalonGrid title="SALÓN B" subtitle="TÉCNICAS DE MESA" courses={salonB} />
+              <SalonGrid title="SALÓN B" subtitle="TÉCNICAS DE MESA" entries={salonB} />
             )}
           </>
         )}

@@ -124,7 +124,7 @@ const SimplifiedDataPayment = ({
 
       {accountUser ? (
         <div className="acc-enroll-banner">
-          <span>Te estás inscribiendo como <strong>{accountUser.name}</strong> ({accountUser.email}).</span>
+          <span>Sesión iniciada con <strong>{accountUser.email}</strong>.</span>
           <button type="button" onClick={onAccountLogout}>¿No eres tú?</button>
         </div>
       ) : showGoogleLogin && (

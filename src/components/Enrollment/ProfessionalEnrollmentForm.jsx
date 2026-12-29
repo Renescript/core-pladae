@@ -76,6 +76,12 @@ const clearDraft = () => {
 };
 
 // "2026-10-28" -> "28/10" (sin pasar por Date para no correr el día por zona horaria).
+// ¿El correo corresponde a la pista enmascarada del link ("an•••@gmail.com")?
+const isHintOf = (hint, email) => {
+  const [start, domain] = String(hint || '').split('•••');
+  return Boolean(domain) && String(email || '').startsWith(start) && String(email).endsWith(domain);
+};
+
 const formatRenewalDate = (iso) => {
   const [, month, day] = String(iso).split('-');
   return `${day}/${month}`;
@@ -129,20 +135,24 @@ const ProfessionalEnrollmentForm = ({ onClose, onSuccess, renewalToken = null, i
     const loadRenewal = async () => {
       try {
         clearDraft();
-        const [data, courses, plans] = await Promise.all([
+        const [data, courses, plans, acc] = await Promise.all([
           getRenewal(renewalToken),
           getCoursesSchedulesGrid(),
-          getWeeklyPlans()
+          getWeeklyPlans(),
+          getAccount().catch(() => null)
         ]);
         if (cancelled) return;
+        // Desde Mi cuenta (misma persona con sesión iniciada) también van su correo y teléfono.
+        const own = acc?.signed_in && isHintOf(data.student.email_hint, acc.user.email) ? acc.user : null;
+        if (own) setAccountUser(own);
 
         // El link solo trae el nombre; correo y teléfono vienen enmascarados y
         // ella los escribe (así un link reenviado no expone sus datos).
         setStudentData({
           firstName: data.student.first_name || '',
           lastName: data.student.last_name || '',
-          email: '',
-          phone: ''
+          email: own?.email || '',
+          phone: formatPhone(own?.phone) || ''
         });
 
         const course = courses.find(c => c.id === data.course_id);
@@ -773,8 +783,10 @@ const ProfessionalEnrollmentForm = ({ onClose, onSuccess, renewalToken = null, i
               <span className="course-indicator-badge">Renovación</span>
               <span className="course-indicator-text">
                 Hola {studentData.firstName}: dejamos listo tu curso <strong>{renewal.course_title}</strong> en tus mismos horarios,
-                partiendo la semana siguiente a tu última clase. Tu cupo está guardado hasta el {formatRenewalDate(renewal.hold_until)}.
-                Solo elige la duración.
+                {renewal.hold_until
+                  ? <> partiendo la semana siguiente a tu última clase. Tu cupo está guardado hasta el {formatRenewalDate(renewal.hold_until)}.</>
+                  : ' partiendo en la próxima clase con cupo.'}
+                {' '}Solo elige la duración.
               </span>
             </div>
           )}

@@ -118,42 +118,42 @@
   padding: 3px;
 }
 
-.salon-empty {
-  color: #4a5b6a;
-  font-size: 0.85rem;
-}
+.salon-cell-stack { display: flex; flex-direction: column; gap: 3px; height: 100%; }
 
 .salon-class {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0.3rem 0.25rem;
-  border-radius: 6px;
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.55rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: white;
-  line-height: 1.15;
   display: flex;
+  flex: 1;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.3rem;
+  border-radius: 6px;
+  font-family: 'Outfit', sans-serif;
+  color: white;
+  line-height: 1.2;
   text-align: center;
+  text-decoration: none;
+}
+a.salon-class:hover { color: white; filter: brightness(1.12); }
+.salon-class-name { font-size: 0.82rem; font-weight: 700; }
+.salon-class-time { font-size: 0.75rem; font-weight: 500; }
+
+.salon-days { display: none; }
+
+@media (max-width: 767px) {
+  .salon-grid-wrap { display: none; }
+  .salon-days { display: grid; gap: 1.1rem; }
+  .salon-day-title { margin: 0 0 0.4rem; font: 600 1rem 'Outfit', sans-serif; color: #f4f7fa; }
+  .salon-day .salon-class { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding: 0.7rem 0.9rem; margin-bottom: 0.35rem; }
+  .salon-class-name { font-size: 0.95rem; }
+  .salon-class-time { font-size: 0.88rem; }
 }
 
 @media (min-width: 768px) {
-  .salon-class {
-    font-size: 0.65rem;
-  }
-  .salon-time {
-    font-size: 0.8rem;
-  }
-  .salon-day-header {
-    font-size: 0.75rem;
-  }
-  .salon-cell {
-    height: 66px;
-  }
+  .salon-time { font-size: 0.85rem; }
+  .salon-day-header { font-size: 0.8rem; }
+  .salon-cell { height: 74px; }
 }
 
 /* ── ACCIONES ───────────────────────────────────────────── */

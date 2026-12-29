@@ -38,6 +38,16 @@ const ClassRow = ({ item }) => {
   );
 };
 
+// Lleva a la inscripción con el mismo taller, plan y horarios ya puestos.
+const RenewButton = ({ plan }) => plan.renewal && (
+  <div className="acc-renew">
+    <Link to={`/inscripcion?renovar=${plan.renewal.token}`} className="acc-btn acc-btn--small">
+      {plan.renewal.hold_until ? 'Renovar este plan' : 'Repetir este plan'}
+    </Link>
+    {plan.renewal.hold_until && <span className="acc-class-slot">Tu cupo queda guardado hasta el {dayMonth(plan.renewal.hold_until)}</span>}
+  </div>
+);
+
 const PlanCard = ({ plan, showStudent }) => (
   <section className="acc-card">
     <h2 className="acc-plan-title">{plan.course}</h2>
@@ -50,6 +60,7 @@ const PlanCard = ({ plan, showStudent }) => (
     <ul className="acc-classes">
       {plan.classes.map((c) => <ClassRow key={c.id} item={c} />)}
     </ul>
+    <RenewButton plan={plan} />
   </section>
 );
 
@@ -60,6 +71,7 @@ const HistoryRow = ({ plan, showStudent }) => {
       <div>
         <div className="acc-class-date">{plan.course}</div>
         <div className="acc-class-slot">{showStudent && `${plan.student} · `}{plan.trial ? 'Clase de prueba' : plan.plan} · {dayMonth(plan.first_date)} al {dayMonth(plan.last_date)}</div>
+        <RenewButton plan={plan} />
       </div>
       <span className="acc-tag">{attended} de {plan.classes.length} clases</span>
     </li>

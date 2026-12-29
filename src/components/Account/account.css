@@ -302,3 +302,7 @@
   .acc-avatar { width: 48px; height: 48px; font-size: 18px; }
   .acc-card { padding: 18px 16px; }
 }
+
+/* Renovar o repetir el plan */
+.acc-renew { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
+.acc-history-row .acc-renew { margin-top: 8px; }

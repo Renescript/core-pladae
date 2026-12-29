@@ -259,6 +259,9 @@
   color: white;
 }
 
+/* Mi cuenta ocupa las dos columnas */
+.hero-cta--account { grid-column: 1 / -1; gap: 0.6rem; }
+
 /* Mobile collage: 2 columns instead of 4 */
 @media (max-width: 767px) {
   .hero-section {
