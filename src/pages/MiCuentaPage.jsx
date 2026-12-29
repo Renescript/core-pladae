@@ -250,6 +250,10 @@ const MiCuentaPage = () => {
           <p className="acc-note">Si faltaste, el botón Recuperar aparece cuando el profe marca la asistencia.</p>
         )}
 
+        {tab === 'clases' && (
+          <p className="acc-note"><a href="/reglamento-alumno-2027.pdf" target="_blank" rel="noopener noreferrer">Reglamento del alumno</a>: renovaciones, recuperaciones y uso del taller.</p>
+        )}
+
         {tab === 'historial' && (
           <section className="acc-card">
             <h2 className="acc-plan-title">Historial</h2>

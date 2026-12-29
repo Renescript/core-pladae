@@ -116,6 +116,7 @@ const SimplifiedPlanConfigurator = ({
     <div className="step-container">
       <div className="step-header">
         <h2>¿Cuántas veces a la semana quieres venir?</h2>
+        <p className="frequency-hint">Después eliges por cuánto tiempo te inscribes: 1 mes o más.</p>
       </div>
 
       {/* Opciones de frecuencia en línea */}

@@ -176,7 +176,7 @@ function AppFooter() {
         </div>
         <div className="footer-bottom">
           <p>&copy; 2024 GUSTARTE. Todos los derechos reservados.</p>
-          <p><a href="/mi-cuenta">Mi cuenta</a> · <a href="/privacidad">Política de privacidad</a></p>
+          <p><a href="/mi-cuenta">Mi cuenta</a> · <a href="/reglamento-alumno-2027.pdf" target="_blank" rel="noopener noreferrer">Reglamento del alumno</a> · <a href="/privacidad">Política de privacidad</a></p>
         </div>
       </div>
     </footer>

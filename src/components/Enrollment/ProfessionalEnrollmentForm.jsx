@@ -37,7 +37,9 @@ const saveDraft = (data) => {
         email: data.studentData?.email || '',
         phone: data.studentData?.phone || '',
         isMinor: data.studentData?.isMinor,
-        guardianName: data.studentData?.guardianName || ''
+        guardianName: data.studentData?.guardianName || '',
+        pickupName: data.studentData?.pickupName || '',
+        pickupPhone: data.studentData?.pickupPhone || ''
       },
       paymentMethod: data.paymentMethod,
       timestamp: Date.now()
@@ -722,7 +724,10 @@ const ProfessionalEnrollmentForm = ({ onClose, onSuccess, renewalToken = null, i
     // Autorizaciones y apoderado: iguales para todo el carrito (es una sola persona).
     const consentData = {
       accepts_privacy: Boolean(studentData.acceptsPrivacy),
+      accepts_rules: Boolean(studentData.acceptsRules),
       image_consent: Boolean(studentData.imageConsent),
+      pickup_name: studentData.isMinor ? (studentData.pickupName || '').trim() : '',
+      pickup_phone: studentData.isMinor ? (normalizePhone(studentData.pickupPhone) || '') : '',
       is_minor: Boolean(studentData.isMinor),
       // Menor: el correo y teléfono que se piden son los del apoderado (el niño
       // no suele tener), así que van también como contacto del apoderado.

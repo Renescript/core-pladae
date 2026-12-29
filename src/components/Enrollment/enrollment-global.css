@@ -4017,3 +4017,10 @@
   text-decoration: line-through;
   margin-bottom: -0.35rem;
 }
+
+/* Menores: quién retira y permiso de fotos */
+.guardian-fields .pickup-self { margin-bottom: 0.75rem; padding: 0.5rem 1rem; border: 1px solid #47a1bf; border-radius: 999px; background: #fff; color: #2b7a94; font: 600 0.9rem 'Outfit', sans-serif; cursor: pointer; }
+.guardian-fields .photo-consent { border: 0; margin: 1rem 0 0; padding: 0; }
+.photo-consent legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
+
+.frequency-hint { margin: 0.4rem 0 0; font-size: 0.95rem; color: var(--text-medium, #4a5568); }

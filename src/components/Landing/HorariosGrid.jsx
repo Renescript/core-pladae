@@ -17,11 +17,11 @@ const WEEK_DAYS = [
 const LOOK_BY_TITLE = {
   'Óleo y Acrílico': { label: 'Óleo y Acrílico', color: '#b85c22' },
   'Acuarela / Ilustración - Dibujo': { label: 'Acuarela e Ilustración', color: '#25807a' },
-  'Cerámica - Escultura': { label: 'Cerámica', color: '#a8482f' },
-  'Arte infantil de verano · Peques (4 a 6 años)': { label: 'Infantil Peques (4 a 6)', color: '#7a5cc9' },
-  'Arte infantil de verano · Kids (7 a 12 años)': { label: 'Infantil Kids (7 a 12)', color: '#5d43a8' },
-  'Fotografía/video': { label: 'Fotografía y video', color: '#566579' },
-  'Cómic': { label: 'Cómic', color: '#2f4f8a' },
+  'Cerámica - Escultura': { label: 'Cerámica', color: '#f2c71d', ink: '#1a2530' },
+  'Arte infantil de verano · Peques (4 a 6 años)': { label: 'Infantil Peques (4 a 6)', color: '#a8328a' },
+  'Arte infantil de verano · Kids (7 a 12 años)': { label: 'Infantil Kids (7 a 12)', color: '#5d3fa8' },
+  'Fotografía/video': { label: 'Fotografía y video', color: '#5c7a1f' },
+  'Cómic': { label: 'Cómic', color: '#4556c9' },
 };
 const lookFor = (title) => LOOK_BY_TITLE[title] || { label: title, color: '#566579' };
 
@@ -30,8 +30,8 @@ const lookFor = (title) => LOOK_BY_TITLE[title] || { label: title, color: '#5665
 const BY_WHATSAPP_UNTIL = '2027-02-28';
 const BY_WHATSAPP = [
   { day: 'thursday', timeSlot: '18:00-20:00', label: 'Óleo y Acrílico', color: '#b85c22' },
-  { day: 'tuesday', timeSlot: '12:30-14:30', label: 'Pintura Realista', color: '#8a3f5d' },
-  { day: 'friday', timeSlot: '18:00-20:00', label: 'Jornada Libre', color: '#6b6a2c' },
+  { day: 'tuesday', timeSlot: '12:30-14:30', label: 'Pintura Realista', color: '#6e6e6e' },
+  { day: 'friday', timeSlot: '18:00-20:00', label: 'Jornada Libre', color: '#0f7f95' },
 ];
 const whatsappUrl = (text) => `https://wa.me/56923718373?text=${encodeURIComponent(text)}`;
 
@@ -51,7 +51,7 @@ const toEntries = (courses) =>
     .reduce((list, e) => {
       // Peques y Kids a la misma hora es una sola clase para 4 a 12 años.
       const twin = list.find((o) => o.day === e.day && o.timeSlot === e.timeSlot && o.label.startsWith('Infantil') && e.label.startsWith('Infantil'));
-      if (twin) twin.label = 'Infantil (4 a 12)';
+      if (twin) Object.assign(twin, { label: 'Infantil (4 a 12)', color: '#d11a55' });
       else list.push(e);
       return list;
     }, []);
@@ -64,7 +64,7 @@ const ClassCell = ({ entry }) => {
       {entry.byWhatsapp && <span className="salon-class-time">Consultar por WhatsApp</span>}
     </>
   );
-  const style = { backgroundColor: entry.color };
+  const style = { backgroundColor: entry.color, color: entry.ink };
   if (!entry.byWhatsapp) return <span className="salon-class" style={style}>{content}</span>;
   const text = `Hola, quiero información de ${entry.label} (${entry.timeSlot.replace('-', ' a ')}).`;
   return <a className="salon-class" style={style} href={whatsappUrl(text)} target="_blank" rel="noreferrer">{content}</a>;

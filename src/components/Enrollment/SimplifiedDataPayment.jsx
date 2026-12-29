@@ -53,6 +53,12 @@ const SimplifiedDataPayment = ({
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentData.email)) newErrors.email = 'Email inválido';
     if (!studentData.phone?.trim()) newErrors.phone = 'Requerido';
     else if (!isValidPhone(studentData.phone)) newErrors.phone = 'Revisa el número (ej: +56 9 1234 5678)';
+    if (isMinor) {
+      if (!studentData.pickupName?.trim()) newErrors.pickupName = 'Requerido';
+      if (!isValidPhone(studentData.pickupPhone)) newErrors.pickupPhone = 'Revisa el número (ej: +56 9 1234 5678)';
+      if (studentData.imageConsent == null) newErrors.imageConsent = 'Elige una opción';
+    }
+    if (!studentData.acceptsRules) newErrors.acceptsRules = 'Debes aceptar el reglamento para inscribirte';
     if (!studentData.acceptsPrivacy) newErrors.acceptsPrivacy = 'Debes aceptar la política de privacidad para inscribirte';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -76,11 +82,12 @@ const SimplifiedDataPayment = ({
   const isFormComplete = () => {
     return (
       minorChosen &&
-      (!isMinor || studentData.guardianName?.trim()) &&
+      (!isMinor || (studentData.guardianName?.trim() && studentData.pickupName?.trim() && studentData.pickupPhone?.trim() && studentData.imageConsent != null)) &&
       studentData.firstName?.trim() &&
       studentData.lastName?.trim() &&
       studentData.email?.trim() &&
       studentData.phone?.trim() &&
+      studentData.acceptsRules &&
       studentData.acceptsPrivacy
     );
   };
@@ -212,12 +219,71 @@ const SimplifiedDataPayment = ({
                 </div>
                 {emailAndPhone}
               </div>
+
+              <h3>¿Quién lo retira al terminar la clase?</h3>
+              {studentData.guardianName?.trim() && studentData.phone?.trim() && (
+                <button
+                  type="button"
+                  className="pickup-self"
+                  onClick={() => {
+                    onStudentDataChange({ ...studentData, pickupName: studentData.guardianName, pickupPhone: studentData.phone });
+                    setErrors({ ...errors, pickupName: null, pickupPhone: null });
+                  }}
+                >
+                  Lo retiro yo
+                </button>
+              )}
+              <div className="form-grid">
+                <div className="form-field">
+                  <label>Nombre de quien lo retira</label>
+                  <input
+                    type="text"
+                    value={studentData.pickupName || ''}
+                    onChange={(e) => handleInputChange('pickupName', e.target.value)}
+                    className={errors.pickupName ? 'error' : ''}
+                  />
+                  {errors.pickupName && <span className="error-msg">{errors.pickupName}</span>}
+                </div>
+                <div className="form-field">
+                  <label>Teléfono de quien lo retira</label>
+                  <PhoneInput
+                    value={studentData.pickupPhone || ''}
+                    onChange={(v) => handleInputChange('pickupPhone', v)}
+                    className={errors.pickupPhone ? 'error' : ''}
+                  />
+                  {errors.pickupPhone && <span className="error-msg">{errors.pickupPhone}</span>}
+                </div>
+              </div>
+
+              <fieldset className="photo-consent">
+                <legend>¿Autorizas a Gustarte a publicar fotos o videos del menor en sus redes sociales?</legend>
+                {[[true, 'Sí, autorizo'], [false, 'No autorizo']].map(([value, label]) => (
+                  <label key={label} className="consent-check">
+                    <input type="radio" name="imageConsent" checked={studentData.imageConsent === value} onChange={() => handleInputChange('imageConsent', value)} />
+                    <span>{label}</span>
+                  </label>
+                ))}
+                {errors.imageConsent && <span className="error-msg">{errors.imageConsent}</span>}
+              </fieldset>
             </div>
           )}
         </div>
       )}
 
       <div className="form-section consent-section">
+        <label className="consent-check">
+          <input
+            type="checkbox"
+            checked={Boolean(studentData.acceptsRules)}
+            onChange={(e) => handleInputChange('acceptsRules', e.target.checked)}
+          />
+          <span>
+            He leído y acepto el <a href="/reglamento-alumno-2027.pdf" target="_blank" rel="noopener noreferrer">reglamento del alumno</a>
+            {isMinor ? ' en representación del menor.' : '.'}
+          </span>
+        </label>
+        {errors.acceptsRules && <span className="error-msg">{errors.acceptsRules}</span>}
+
         <label className="consent-check">
           <input
             type="checkbox"
@@ -230,7 +296,7 @@ const SimplifiedDataPayment = ({
         </label>
         {errors.acceptsPrivacy && <span className="error-msg">{errors.acceptsPrivacy}</span>}
 
-        <label className="consent-check">
+        {!isMinor && <label className="consent-check">
           <input
             type="checkbox"
             checked={Boolean(studentData.imageConsent)}
@@ -240,7 +306,7 @@ const SimplifiedDataPayment = ({
             Autorizo a Gustarte a publicar fotos o videos de las clases en que aparezca, en sus redes sociales
             y sitio web. <em>(Opcional, puedes retirarla cuando quieras.)</em>
           </span>
-        </label>
+        </label>}
       </div>
 
       <div className="form-section">
